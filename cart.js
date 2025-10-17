@@ -84,10 +84,30 @@ buttonLink.href = '/orderPlaced.html?'
 buttonTag.appendChild(buttonLink)
 
 buttonText = document.createTextNode('Place Order')
-buttonTag.onclick = function()
-{
-    console.log("clicked")
-}  
+buttonTag.onclick = function (event) {
+    event.preventDefault(); // stop default navigation
+
+    // Get total amount dynamically (from the variable already used)
+    const amountElement = document.querySelector('#total h4');
+    let amount = 0;
+    if (amountElement) {
+        const text = amountElement.textContent;
+        amount = parseFloat(text.replace(/[^\d.]/g, '')); // extract numeric part
+    }
+
+    // Build UPI link
+    const upiID = "test@oksbi"; // use your real or dummy UPI ID
+    const name = "MyEcomShop";
+    const currency = "INR";
+    const note = "pay through upi";
+
+    const upiLink = 'upi://pay?pa=${upiID}&pn=${encodeURIComponent(name)}&am=${amount}&cu=${currency}&tn=${encodeURIComponent(note)}';
+
+    // Open UPI app chooser on mobile
+    window.location.href = upiLink;
+
+    console.log("Redirecting to UPI app:", upiLink);
+}
 //dynamicCartSection()
 // console.log(dynamicCartSection());
 
